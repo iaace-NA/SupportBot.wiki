@@ -22,8 +22,39 @@
 21. Add `OpenSSH server`, then continue
 22. GRUB to MBR: Select `Yes`
 23. Select `Continue`
+
 # Post-OS installation installations
 1. Login
-2. `sudo apt update`
-3. `sudo apt dist-upgrade`
+2. `sudo nano /etc/sysctl.conf`
+3. Change `vm.swappiness = 60` to `vm.swappiness = 20`
+4. Save and exit
+5. `sudo shutdown -r now`
+6. `sudo apt update`
+7. `sudo apt dist-upgrade`
+8. `sudo shutdown -r now`
+
+MongoDB installation
+1. `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2930ADAE8CAF5059EE73BB4B58712A2291FA4AD5`
+2. `echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu xenial/mongodb-org/3.6 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.6.list`
+3. `sudo apt update`
+4. `sudo apt install -y mongodb-org`
+5. `sudo service mongod start`
+
+Node.js installation
+1. `curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -`
+2. `sudo apt install -y nodejs`
+
+# Optional installations
+1. `sudo apt install htop`
+2. Configure SSH
+
 # Configuration
+1. `cd ~`
+2. `git clone https://github.com/iaace-NA/SupportBot`
+4. Add `config.json` to `~/SupportBot/` as an edited copy of `config-example.json`
+5. `sudo npm install pm2 -g`
+6. `npm install`
+
+# Startup
+1. `cd ~/SupportBot`
+2. `pm2 start main.json`
