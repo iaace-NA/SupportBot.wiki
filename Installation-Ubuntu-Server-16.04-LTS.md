@@ -54,7 +54,10 @@ Node.js installation
 4. Add `config.json` to `~/SupportBot/` as an edited copy of `config-example.json`
 5. Add API keys and owner IDs to `config.json`
 6. `sudo npm install pm2 -g`
-7. `npm install`
+7. `cd api`
+8. `npm install`
+9. `cd ../discord`
+10. `npm install`
 
 # Startup
 1. `cd ~/SupportBot`
