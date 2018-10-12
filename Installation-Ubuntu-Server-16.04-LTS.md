@@ -58,6 +58,7 @@ Node.js installation
 8. `npm install`
 9. `cd ../discord`
 10. `npm install`
+11. TLS keys have to be setup in `/data/keys/`
 
 # Startup
 1. `cd ~/SupportBot`
